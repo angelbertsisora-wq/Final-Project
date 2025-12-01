@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCU Film</title>
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#signup" data-section="signup" class="nav-link">Sign-up</a>
+            <a href="#home" data-section="home" class="nav-link active">Home</a>
+            <a href="#favorites" data-section="favorites" class="nav-link">Favorites</a>
+            <a href="#about" data-section="about" class="nav-link">About Us</a>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- Sign-up Section -->
+        <section id="signup" class="page-section signup-section" data-page="signup">
+            <h2>Join the MCU Community</h2>
+            <p>Create your account to track your favorite films and join the conversation</p>
+            <form id="signup-form" class="signup-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required>
+                </div>
+                <button type="submit">Sign Up</button>
+            </form>
+        </section>
+        
+        <!-- Home Section -->
+        <section id="home" class="page-section home-section active" data-page="home">
+            <div id="hero" class="hero-section">
+                <h1>The Marvel Cinematic Universe Awaits</h1>
+                <p class="hero-subtitle">Your journey into the next chapter of epic storytelling begins here</p>
+            </div>
+            
+            <div id="next-film" class="featured-film">
+                <div class="countdown-banner">
+                    <span class="countdown-label">Countdown to the Next Adventure</span>
+                    <span id="days-until" class="countdown-number"></span>
+                    <span class="countdown-text">days remaining</span>
+                </div>
+                
+                <article class="film-showcase">
+                    <header class="film-header">
+                        <h2>The Next Chapter</h2>
+                        <p class="section-intro">Prepare yourself for the next installment in the greatest cinematic universe ever created</p>
+                    </header>
+                    
+                    <div id="film-container" class="film-content">
+                        <figure id="film-poster-container" class="poster-wrapper">
+                            <img id="film-poster" src="" alt="Film Poster">
+                            <figcaption id="film-title" class="film-title"></figcaption>
+                        </figure>
+                        
+                        <div id="film-details" class="film-info">
+                            <div class="release-info">
+                                <time id="release-date" datetime=""></time>
+                                <span class="release-label">Mark Your Calendar</span>
+                            </div>
+                            <div class="film-description">
+                                <h3>The Story</h3>
+                                <p id="film-overview"></p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            
+            <div id="following-film" class="upcoming-film">
+                <header class="film-header">
+                    <h2>What Lies Beyond</h2>
+                    <p class="section-intro">The adventure continues with an even greater epic on the horizon</p>
+                </header>
+                
+                <article id="following-container" class="film-showcase">
+                    <div id="following-poster-container" class="poster-wrapper">
+                        <img id="following-poster" src="" alt="Film Poster">
+                    </div>
+                    
+                    <div id="following-details" class="film-info">
+                        <h3 id="following-title" class="film-title"></h3>
+                        <div class="release-info">
+                            <time id="following-release-date" datetime=""></time>
+                            <span id="following-days-until" class="countdown-text"></span>
+                        </div>
+                        <div class="film-description">
+                            <p id="following-overview"></p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            
+            <div id="journey" class="journey-section">
+                <h2>Your MCU Journey</h2>
+                <p>Every film is a piece of a larger story. Every hero has their moment. Every adventure matters.</p>
+                <p>Join millions of fans as we count down to the next unforgettable chapter in the Marvel Cinematic Universe.</p>
+            </div>
+        </section>
+        
+        <!-- Favorites Section -->
+        <section id="favorites" class="page-section favorites-section" data-page="favorites">
+            <h2>My Favorite MCU Films</h2>
+            <p>Build your personal collection of beloved Marvel films and share your thoughts</p>
+            
+            <div class="add-favorite-form">
+                <h3>Add a Favorite Film</h3>
+                <form id="add-favorite-form">
+                    <div class="form-group">
+                        <label for="favorite-title">Film Title</label>
+                        <input type="text" id="favorite-title" name="favorite-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="favorite-poster">Poster URL (optional)</label>
+                        <input type="url" id="favorite-poster" name="favorite-poster">
+                    </div>
+                    <div class="form-group">
+                        <label for="favorite-comment">Your Comment/Notes</label>
+                        <textarea id="favorite-comment" name="favorite-comment" rows="4" placeholder="Share your thoughts, theories, or notes about this film..."></textarea>
+                    </div>
+                    <button type="submit">Add to Favorites</button>
+                </form>
+            </div>
+            
+            <div id="favorites-list" class="favorites-list">
+                <p class="empty-message">No favorite films yet. Add your first favorite above!</p>
+                <!-- Dynamic favorite items will be inserted here -->
+                <template id="favorite-item-template">
+                    <article class="favorite-item" data-favorite-id="">
+                        <div class="favorite-poster">
+                            <img src="" alt="" class="favorite-poster-img">
+                        </div>
+                        <div class="favorite-content">
+                            <h4 class="favorite-item-title"></h4>
+                            
+                            <!-- View Mode -->
+                            <div class="favorite-view-mode">
+                                <p class="favorite-comment"></p>
+                                <div class="favorite-actions">
+                                    <button type="button" class="edit-favorite" data-edit-id="">Edit</button>
+                                    <button type="button" class="delete-favorite" data-delete-id="">Delete</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Edit Mode -->
+                            <div class="favorite-edit-mode" style="display: none;">
+                                <form class="edit-favorite-form">
+                                    <div class="form-group">
+                                        <label for="edit-favorite-title">Film Title</label>
+                                        <input type="text" class="edit-favorite-title-input" name="edit-favorite-title" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="edit-favorite-poster">Poster URL (optional)</label>
+                                        <input type="url" class="edit-favorite-poster-input" name="edit-favorite-poster">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="edit-favorite-comment">Your Comment/Notes</label>
+                                        <textarea class="edit-favorite-comment-input" name="edit-favorite-comment" rows="4" placeholder="Share your thoughts, theories, or notes about this film..."></textarea>
+                                    </div>
+                                    <div class="edit-actions">
+                                        <button type="submit" class="save-favorite">Save Changes</button>
+                                        <button type="button" class="cancel-edit">Cancel</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                </template>
+            </div>
+        </section>
+        
+        <!-- About Us Section (placeholder) -->
+        <section id="about" class="page-section about-section" data-page="about">
+            <h2>About Us</h2>
+            <p>Learn more about our mission to bring MCU fans together</p>
+            <div id="about-content" class="about-content">
+                <!-- About content can be dynamically loaded here -->
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>Stay connected with the MCU universe</p>
+    </footer>
+</body>
+</html>
